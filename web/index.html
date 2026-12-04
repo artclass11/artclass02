@@ -3,21 +3,191 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>artclass02 | ArtClass 99</title>
-  <style>
-    :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; }
-    body { margin: 0; background: #090b10; color: #edf2f7; }
-    main { max-width: 760px; margin: 12vh auto; padding: 24px; }
-    .card { border: 1px solid #293141; border-radius: 16px; padding: 32px; background: #11151d; }
-    a { color: #86efac; }
-  </style>
+  <meta name="theme-color" content="#f5f4ed">
+  <title>RepairBrief — clear repair offers</title>
+  <meta name="description" content="Create a clear, printable repair offer with a focused, privacy-conscious workflow.">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
 </head>
 <body>
-  <main><section class="card">
-    <p>ARTCLASS 99 / SLOT 02</p>
-    <h1>Original AI-assisted product in development</h1>
-    <p>Secure MVP foundation for a focused worldwide problem segment.</p>
-    <a href="https://www.instagram.com/amormagics/">Buy or license this project</a>
-  </section></main>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="RepairBrief home">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span>repairbrief</span>
+    </a>
+    <span class="series-label">ARTCLASS 99 <span>/</span> 02</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> A calmer repair handoff</div>
+      <h1>Good repairs<br><em>start with clarity.</em></h1>
+      <p class="intro-copy">Build a clear repair offer your customer can understand and keep. No account. No saved records. Just the details that matter.</p>
+      <div class="trust-note"><span aria-hidden="true">✳</span> Your offer is not stored by this app.</div>
+    </section>
+
+    <div class="workspace">
+      <form id="offer-form" class="form-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">REPAIR OFFER</p>
+            <h2>Offer details</h2>
+          </div>
+          <span class="step-badge">01 <span>—</span> 04</span>
+        </div>
+
+        <fieldset>
+          <legend><span class="legend-number">01</span> Your repair shop</legend>
+          <div class="field-grid">
+            <label class="field full">Shop or repairer name
+              <input name="identity" required maxlength="200" autocomplete="organization" placeholder="e.g. Northstar Repair">
+            </label>
+            <label class="field full">Business address
+              <input name="address" required maxlength="500" autocomplete="street-address" placeholder="Street, city, postal code">
+            </label>
+            <label class="field">Telephone
+              <input name="telephone" required maxlength="80" autocomplete="tel" placeholder="+44 20 0000 0000">
+            </label>
+            <label class="field">Email
+              <input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="hello@yourshop.com">
+            </label>
+            <label class="field full">Other quick contact (optional)
+              <input name="online_contact" maxlength="300" placeholder="Website or messaging link">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="legend-number">02</span> The item and repair</legend>
+          <div class="field-grid">
+            <label class="field full">Item to be repaired
+              <input name="good" required maxlength="1000" placeholder="Make, model or other identifier">
+            </label>
+            <label class="field full">What is the defect?
+              <textarea name="nature_of_defect" required maxlength="1000" rows="2" placeholder="Describe the issue reported or found"></textarea>
+            </label>
+            <label class="field full">Suggested repair
+              <textarea name="suggested_repair" required maxlength="1000" rows="2" placeholder="What work will you carry out?"></textarea>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="legend-number">03</span> Price and timing</legend>
+          <div class="field-grid">
+            <label class="field">Price type
+              <select id="pricing-mode" name="pricing-mode">
+                <option value="fixed">Fixed price</option>
+                <option value="estimate">Estimate with a maximum</option>
+              </select>
+            </label>
+            <label class="field">Currency
+              <input name="currency" value="EUR" required pattern="[A-Z]{3}" maxlength="3" aria-describedby="currency-help">
+              <span class="field-hint" id="currency-help">Three-letter currency code</span>
+            </label>
+            <label class="field full" id="fixed-price-field">Total repair price
+              <div class="input-affix"><span class="currency-prefix" aria-hidden="true">€</span><input name="fixed_price" type="number" min="0" step="0.01" required placeholder="0.00"></div>
+            </label>
+            <div class="field-grid full conditional-fields" id="estimate-fields" hidden>
+              <label class="field full">How will the price be calculated?
+                <input name="price_calculation_method" maxlength="500" placeholder="e.g. parts cost plus hourly labor">
+              </label>
+              <label class="field full">Maximum repair price
+                <div class="input-affix"><span class="currency-prefix" aria-hidden="true">€</span><input name="maximum_price" type="number" min="0" step="0.01" placeholder="0.00"></div>
+              </label>
+            </div>
+            <label class="field">Days to complete
+              <div class="input-affix"><input name="time_to_complete_days" type="number" min="1" step="1" required placeholder="3"><span class="input-suffix">days</span></div>
+            </label>
+            <label class="field">Offer validity
+              <div class="input-affix"><input name="validity_days" type="number" min="30" step="1" value="30" required><span class="input-suffix">days min.</span></div>
+              <span class="field-hint">The repairer may be bound by an accepted offer during its validity.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="legend-number">04</span> Handover and extras</legend>
+          <div class="field-grid">
+            <label class="field full">Where should the item be handed in?
+              <input name="handover_place" required maxlength="500" placeholder="Shop address or agreed drop-off point">
+            </label>
+            <div class="field full">
+              <span class="field-label">Temporary replacement item</span>
+              <label class="switch-row">
+                <input name="temporary_replacement_available" type="checkbox">
+                <span class="switch" aria-hidden="true"></span>
+                <span>We can provide a temporary replacement</span>
+              </label>
+            </div>
+            <label class="field full" id="replacement-cost-field" hidden>Replacement cost (enter 0 if free)
+              <div class="input-affix"><span class="currency-prefix" aria-hidden="true">€</span><input name="temporary_replacement_cost" type="number" min="0" step="0.01" placeholder="0.00"></div>
+            </label>
+            <div class="field full">
+              <span class="field-label">Optional services</span>
+              <div id="service-list" class="service-list"></div>
+              <button type="button" class="text-button" id="add-service">＋ Add a service</button>
+            </div>
+            <label class="field full">Additional information (optional)
+              <textarea name="additional_information" maxlength="2000" rows="2" placeholder="Anything else the customer should know"></textarea>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button class="primary-button" type="submit">Create repair offer <span aria-hidden="true">↗</span></button>
+          <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <aside class="preview-panel" aria-label="Offer preview">
+        <div class="preview-top">
+          <div>
+            <p class="section-kicker">CUSTOMER COPY</p>
+            <h2>Your offer</h2>
+          </div>
+          <span class="preview-icon" aria-hidden="true">↗</span>
+        </div>
+        <p id="preview-placeholder" class="preview-placeholder">Your clear, customer-ready offer will appear here.</p>
+        <article id="preview-content" class="offer-paper" hidden>
+          <div class="paper-header">
+            <span class="paper-brand">REPAIR OFFER</span>
+            <span class="paper-date" data-field="issued_on"></span>
+          </div>
+          <h3 data-field="repairer-identity"></h3>
+          <p class="paper-contact" data-field="repairer-contact"></p>
+          <hr>
+          <dl class="offer-fields">
+            <dt>Item</dt><dd data-field="good"></dd>
+            <dt>Reported defect</dt><dd data-field="defect"></dd>
+            <dt>Suggested repair</dt><dd data-field="repair"></dd>
+            <dt>Price</dt><dd data-field="price"></dd>
+            <dt>Time to complete</dt><dd data-field="time"></dd>
+            <dt>Temporary replacement</dt><dd data-field="replacement"></dd>
+            <dt>Handover</dt><dd data-field="handover"></dd>
+            <dt>Offer valid until</dt><dd data-field="valid_until"></dd>
+            <dt class="services-label" hidden>Optional services</dt>
+            <dd class="services-value" hidden><ul data-field="services"></ul></dd>
+            <dt class="additional-label" hidden>Additional information</dt>
+            <dd class="additional-value" data-field="additional" hidden></dd>
+          </dl>
+          <p class="paper-notice">Please contact the repairer with any questions before accepting this offer.</p>
+          <p class="paper-footnote">Prepared with RepairBrief · Check applicable local requirements.</p>
+        </article>
+        <button id="print-button" class="print-button" type="button" disabled>Print or save as PDF <span aria-hidden="true">⌁</span></button>
+        <p class="privacy-note"><span aria-hidden="true">◇</span> No account, analytics, cookies, or saved offers.</p>
+      </aside>
+    </div>
+
+    <section class="legal-note">
+      <span class="legal-mark" aria-hidden="true">i</span>
+      <p><strong>A helpful starting point, not legal advice.</strong> RepairBrief reflects selected fields from Directive (EU) 2024/1799, Article 4 and Annex I. National rules may vary. <a href="https://eur-lex.europa.eu/eli/dir/2024/1799/oj/eng" rel="noreferrer">Read the directive</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>ARTCLASS 99 · PROJECT 02</span>
+    <a href="https://www.instagram.com/amormagics/" rel="noreferrer">Commercial licensing ↗</a>
+  </footer>
 </body>
 </html>

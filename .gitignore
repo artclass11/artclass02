@@ -9,4 +9,5 @@ venv/
 *.key
 dist/
 build/
+*.egg-info/
 node_modules/
